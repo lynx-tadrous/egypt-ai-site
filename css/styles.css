@@ -1,0 +1,449 @@
+/* ==========================================================
+   Egypt, Up Close: main stylesheet
+   Minimal Swiss (International Typographic Style), mobile-first
+   Built from plan.md with AI assistance (Claude Opus 5.5)
+   ========================================================== */
+
+/* ---------- Custom properties ---------- */
+:root {
+  --white: #ffffff;
+  --black: #111111;
+  --grey: #595959;
+  --rule: #111111;
+  --red: #d0021b;
+
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --gutter: 1rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+  --max-width: 90rem;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  margin: 0 0 var(--space-l);
+  font-size: 3rem;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin: 0 0 var(--space-m);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 var(--space-m);
+}
+
+a {
+  color: var(--black);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--red);
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  padding: var(--space-s) var(--space-m);
+  background-color: var(--black);
+  color: var(--white);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--space-m);
+  color: var(--white);
+}
+
+/* ---------- Header and navigation (Flexbox) ---------- */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-m) var(--gutter);
+}
+
+.site-title {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--red);
+}
+
+/* ---------- Main ---------- */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-l) var(--gutter) var(--space-xl);
+  counter-reset: section;
+}
+
+.intro {
+  max-width: 34em;
+  margin-bottom: var(--space-l);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.text-block,
+main > section > p {
+  max-width: 38em;
+}
+
+/* ---------- Sections: numbered, separated by a rule ---------- */
+main > section {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+}
+
+main > section > h2::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--red);
+}
+
+/* ---------- Figures ---------- */
+figure {
+  margin: 0 0 var(--space-l);
+}
+
+figcaption {
+  margin-top: var(--space-s);
+  font-size: 0.8125rem;
+  color: var(--grey);
+}
+
+.hero img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ---------- Gallery (CSS Grid) ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-l) var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ---------- Image pairs (CSS Grid) ---------- */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--gutter);
+  align-items: start;
+}
+
+.pair img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ---------- Blockquote ---------- */
+blockquote {
+  margin: var(--space-xl) 0 0;
+  padding: var(--space-m) 0 0;
+  border-top: 4px solid var(--red);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+blockquote p {
+  max-width: 24em;
+}
+
+blockquote footer {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--grey);
+}
+
+/* ---------- Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  max-width: 38em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--rule);
+}
+
+caption {
+  padding-bottom: var(--space-s);
+  text-align: left;
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th[scope="row"] {
+  width: 45%;
+  font-weight: 500;
+}
+
+/* ---------- Video ---------- */
+.video-wrap video {
+  width: 100%;
+  background-color: var(--black);
+}
+
+/* ---------- Form ---------- */
+.contact-form {
+  max-width: 38em;
+}
+
+.form-field {
+  margin-bottom: var(--space-l);
+}
+
+.form-field label,
+legend {
+  display: block;
+  margin-bottom: var(--space-s);
+  font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background-color: var(--white);
+  font: inherit;
+}
+
+fieldset {
+  margin: 0 0 var(--space-l);
+  padding: 0;
+  border: 0;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-bottom: 0.25rem;
+}
+
+.radio-option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--black);
+}
+
+.hint {
+  margin: 0 0 var(--space-s);
+  font-size: 0.875rem;
+  color: var(--grey);
+}
+
+button {
+  padding: 0.85rem 2rem;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--black);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--red);
+}
+
+/* ---------- Credits ---------- */
+.credits-list {
+  max-width: 44em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits-list li {
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--rule);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-l) var(--gutter);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ==========================================================
+   Medium screens: 40em (640px) and up
+   ========================================================== */
+@media (min-width: 40em) {
+  :root {
+    --gutter: 2rem;
+  }
+
+  h1 {
+    font-size: 5rem;
+  }
+
+  .header-inner,
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .gallery,
+  .pair {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  blockquote {
+    font-size: 2rem;
+  }
+}
+
+/* ==========================================================
+   Large screens: 64em (1024px) and up
+   12-column grid: section labels left, content right
+   ========================================================== */
+@media (min-width: 64em) {
+  h1 {
+    font-size: 7.5rem;
+  }
+
+  .intro {
+    font-size: 1.5rem;
+  }
+
+  main > section {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+  }
+
+  main > section > * {
+    grid-column: 4 / -1;
+  }
+
+  main > section > h2 {
+    grid-column: 1 / 4;
+    grid-row: 1 / span 6;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  blockquote {
+    margin-left: 25%;
+    font-size: 2.5rem;
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Food, markets and getting around in Egypt, with a short street video from Cairo and a form to send a travel question.">
+  <title>Daily Life | Egypt, Up Close</title>
+  <link rel="icon" type="image/png" href="icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="shortcut icon" href="icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="icons/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="index.html">Egypt, Up Close</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Cairo Streets</a></li>
+          <li><a href="nile.html">The Nile &amp; Aswan</a></li>
+          <li><a href="daily-life.html" aria-current="page">Daily Life</a></li>
+          <li><a href="credits.html">Credits</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Daily Life</h1>
+    <p class="intro">Everyday life in Egypt is loud, warm and full of food. Markets spill onto the pavement, and getting across town can mean a car, a microbus, a tuk-tuk or a horse and cart.</p>
+
+    <section aria-labelledby="food-heading">
+      <h2 id="food-heading">Markets and food</h2>
+      <div class="text-block">
+        <p>Fresh produce often comes straight off a cart: garlic, green onions, oranges and whatever is in season. Bread, called <span lang="ar-Latn">aish baladi</span> (&ldquo;bread of the country&rdquo;), is part of almost every meal.</p>
+        <p>Popular everyday dishes include <span lang="ar-Latn">ful medames</span>, slow-cooked fava beans often eaten for breakfast, and <span lang="ar-Latn">koshary</span>, a filling mix of rice, lentils, pasta, chickpeas, crispy onions and tomato sauce.</p>
+      </div>
+      <figure>
+        <img src="images/index-garlic-cart.jpg" alt="A wooden cart piled high with fresh garlic and green onions, with a vendor standing behind it." width="1600" height="900" loading="lazy">
+        <figcaption>A produce cart</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="video-heading">
+      <h2 id="video-heading">A Cairo street</h2>
+      <div class="video-wrap">
+        <video controls preload="metadata" poster="images/video-poster.jpg" width="960" height="720">
+          <source src="video/cairo-street.mp4" type="video/mp4">
+          <p>Your browser doesn't support HTML video. <a href="video/cairo-street.mp4">Download the video</a> instead.</p>
+        </video>
+      </div>
+    </section>
+
+    <section aria-labelledby="street-heading">
+      <h2 id="street-heading">Neighbourhood life</h2>
+      <div class="text-block">
+        <p>Small stalls and corner shops are meeting places as much as places to buy things. Neighbours stop to talk, and street cats are part of the scenery.</p>
+      </div>
+      <div class="pair">
+      <figure>
+        <img src="images/index-vegetable-stand.jpg" alt="Two older men in long robes talk at a small shaded street stall." width="1600" height="900" loading="lazy">
+        <figcaption>At the corner stall</figcaption>
+      </figure>
+      <figure>
+        <img src="images/index-tabby-on-car.jpg" alt="A tabby cat sits on the roof of a car under green trees." width="1600" height="900" loading="lazy">
+        <figcaption>A street cat</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Send a travel question</h2>
+      <form class="contact-form" action="#" method="post">
+        <div class="form-field">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="contact-topic">Topic</label>
+          <select id="contact-topic" name="topic">
+            <option value="cairo">Cairo</option>
+            <option value="nile">The Nile and Aswan</option>
+            <option value="food">Food and daily life</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Preferred reply</legend>
+          <div class="radio-option">
+            <input type="radio" id="reply-email" name="reply" value="email" checked>
+            <label for="reply-email">Email</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="reply-none" name="reply" value="none">
+            <label for="reply-none">No reply needed</label>
+          </div>
+        </fieldset>
+        <div class="form-field">
+          <label for="contact-message">Your question</label>
+          <p class="hint" id="message-hint">Ask about places, food, or getting around.</p>
+          <textarea id="contact-message" name="message" rows="6" aria-describedby="message-hint" required></textarea>
+        </div>
+        <button type="submit">Send question</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Egypt, Up Close. Text, photos and video by Lynx Tadrous, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p><a href="credits.html">Credits and sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>
