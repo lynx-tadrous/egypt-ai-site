@@ -1,12 +1,15 @@
 # plan.md — Egypt Country Website (AI-first rebuild)
 
-> Draft 1 · planner model: Claude Opus 5.5 · status: FOR REVIEW
-> Source of truth: `Gen-AI-Planning-Activity-Requirements.pdf`
-> Anything marked **[DECIDE]** needs Lynx's input before implementation.
+> Final plan (draft 4) · planner model: Claude Opus 5.5 · status: BUILT and live
+> **Source of truth:** `Gen-AI-Planning-Activity-Requirements.pdf`. This plan turns those requirements
+> into decisions but must never override or leave out a requirement from the PDF. If anything is
+> unclear or conflicts, flag it before going ahead rather than making assumptions.
+> **Which decisions count:** §13 (Swiss design) replaces §5. §12 replaces earlier content and media
+> choices. §2 and §4 below have been updated to the final decisions.
 
 ## 1. Concept
 
-**Working title:** "Egypt, Up Close" **[DECIDE: title]**
+**Title:** "Egypt, Up Close"
 A four-page site about Egypt. It's a fresh build and doesn't copy any earlier site.
 The tone is personal and observational, like a returning traveller's notebook. The
 site uses Lynx's own photographs, and the writing is factual and clear.
@@ -17,10 +20,10 @@ site uses Lynx's own photographs, and the writing is factual and clear.
 
 | File | Page | Purpose | Required elements placed here |
 |---|---|---|---|
-| `index.html` | Home / Cairo | Intro to Egypt, Cairo as entry point | hero image, blockquote |
-| `nile.html` | The Nile & the Land | Geography, the river, regions | table (regions or quick facts), video |
-| `daily-life.html` | Food, Language & Daily Life | Culture, food, Arabic phrases | image(s), contact form ("Send a travel question") |
-| `credits.html` | Credits | Every asset + AI tools used, per page | credits grouped by page |
+| `index.html` | Cairo Streets | Intro to Egypt, Cairo as entry point | hero image, blockquote, photo gallery (Grid) |
+| `nile.html` | The Nile & Aswan | Geography, the river, Aswan | quick-facts table, Aswan photos |
+| `daily-life.html` | Daily Life | Food, markets, street life | photos, video, contact form ("Send a travel question") |
+| `credits.html` | Credits | Every asset, source, licence and AI tool, per page | credits grouped by page |
 
 Every page has the same header, nav, footer, skip link, favicon set and meta description.
 Two-plus images, table, video, blockquote and form are all covered at least once.
@@ -43,19 +46,26 @@ the sources listed in the credits. No copied text.
 
 ## 4. Media plan
 
-- **Images:** Lynx provides own Egypt photos → put in `/images/`. **[DECIDE: which photos, ~5–8]**
-  - Licence them CC BY 4.0 (owner's choice) and state that on the credits page.
-  - Export each as WebP (fallback JPG) at 2 sizes (~800w and ~1600w); use `srcset`/`sizes`,
-    `width`/`height` attributes, `loading="lazy"` below the fold. Target < 200 KB each.
-  - Every image gets meaningful `alt` text (decorative ones get `alt=""`).
-- **Video:** **[DECIDE]** own short clip (preferred), OR a CC-licensed clip from
-  Wikimedia Commons, with its exact licence recorded.
-  - Use `<video controls preload="metadata" poster="...">` with MP4 (H.264), compressed (< 5 MB),
-    no autoplay, and a `<track kind="captions">` if there is speech.
-- **Favicon:** `favicon.ico` (32×32), `favicon.svg`, `apple-touch-icon.png` (180×180),
-  `icon-192.png` and `icon-512.png` + `site.webmanifest`. Simple mark: **[DECIDE: e.g. sun disc / Nile line]**.
+**Licensing (Creative Commons requirement):**
+- Lynx is the creator and copyright holder of all photos, the video and the site text, and releases
+  them under **CC BY 4.0**. The credits page and footer state this.
+- Any third-party content must have a verified Creative Commons or public-domain licence
+  (here: the Herodotus quote, G. C. Macaulay translation, 1890, public domain).
+- Facts are rewritten in Lynx's own words and cited to their sources (CIA World Factbook, UNFPA).
+  Citing a source does not mean the source licenses the rewritten text.
+- Every credit lists creator, source, licence and the page where the content is used, and keeps
+  original work separate from outside sources.
 
-## 5. Design direction  **[DECIDE: approve or redirect]**
+- **Images:** 13 of Lynx's own Egypt photos in `/images/`, already exported for the web
+  (JPG, 1600px wide, under ~260 KB each). `width`/`height` set, `loading="lazy"` below the fold,
+  meaningful `alt` text on every image.
+- **Video:** Lynx's own Cairo street clip on Daily Life.
+  `<video controls preload="metadata" poster="...">`, MP4 (H.264), 4.6 MB, no autoplay.
+  If the clip has speech, add `<track kind="captions">` and a short transcript.
+- **Favicon:** Lynx's existing favicon set in `/icons/`: `favicon.ico`, `favicon.svg`,
+  `favicon-96x96.png`, `apple-touch-icon.png`, 192 and 512 PNGs and `site.webmanifest`.
+
+## 5. Design direction (draft 1, replaced by §13)
 
 - **Mood:** warm, sunlit, editorial. Lots of space, big photos, calm typography.
 - **Palette (draft, must pass WCAG AA contrast):**
@@ -100,7 +110,7 @@ egypt-ai-site/
   `section`s with headings in order (one `h1` per page), `figure`/`figcaption`, `footer`.
 - Current page marked in nav with `aria-current="page"`.
 - Clean, indented HTML; CSS organized: reset/base → typography → layout → components → media queries
-  (or mobile-first base with min-width queries after each component **[DECIDE: style]**).
+  (built as: mobile-first base styles, then min-width media queries at 40em and 64em at the end).
 - Comments noting AI assistance in README and commit messages.
 
 ## 8. Accessibility checklist
@@ -127,16 +137,16 @@ Commit after each step: `git commit -m "<what>" --trailer "Assisted-by: <model>"
 
 ## 10. Deploy
 
-- Public GitHub repo: `egypt-ai-site` **[DECIDE: name]**
+- Public GitHub repo: `egypt-ai-site` (https://github.com/lynx-tadrous/egypt-ai-site)
 - Hostinger: upload to a NEW folder `public_html/egypt-ai-site/` → `notfromhere.dev/egypt-ai-site/`.
   Do NOT touch `/country-website/`. Use relative paths so it works in a subfolder.
 
-## 11. Open questions for Lynx
+## 11. Open questions for Lynx (all resolved)
 
-1. Keep Egypt, or another place?
-2. Title, and approve/redirect the design direction (§5)?
-3. Which photos (and is there a short video of your own)?
-4. Any content focus you want (e.g. a specific city, music, food)?
+1. Place: Egypt.
+2. Title: "Egypt, Up Close". Design: changed to Swiss style (§13).
+3. Photos and video: Lynx's own (§4, §12).
+4. Content focus: Cairo streets, the Nile and Aswan, daily life.
 
 ## 12. Decisions after review (draft 2)
 
@@ -159,3 +169,17 @@ Commit after each step: `git commit -m "<what>" --trailer "Assisted-by: <model>"
 - **Layout:** numbered sections separated by thin black rules; at 64em and up a 12-column grid puts each section
   label in columns 1–3 and the content in 4–12. Square corners, no shadows or backgrounds.
 - Replaces the warm sand/Nile-blue palette and Fraunces serif from §5 and §12.
+- **Flexbox is still required:** Flexbox for the header, navigation and footer; CSS Grid for the
+  12-column section layout, the photo gallery and image pairs. Both stay in.
+
+## 14. Changes after the second-model review (draft 4)
+
+A second AI model reviewed this plan against the PDF. Changes made:
+- Combined the drafts: §2 and §4 now show the final decisions, §5 is marked as replaced, and the
+  PDF is stated as the source of truth.
+- Added the licensing statement in §4 (own work under CC BY 4.0; third-party content verified).
+- Stated that Flexbox and Grid are both required in the Swiss design (§13).
+- Credits page now says who did what: AI for planning and code, Lynx for direction, content,
+  design decisions and review.
+- Not adopted: wireframes (recommended, not required, and the site was already built) and
+  removing `action="#"` from the form (valid as it is).
